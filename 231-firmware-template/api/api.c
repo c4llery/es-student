@@ -38,17 +38,6 @@ static bool parse_u32(const char *text, uint32_t *value)
     return true;
 }
 
-void cmd_main_time_exec(const command_t *cmd)
-{
-    printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), (unsigned)profiling_max_us());
-}
-
-void cmd_main_time_reset(const command_t *cmd)
-{
-    profiling_reset_max();
-    printf("max reset\n");
-}
-
 void cmd_uptime(const command_t *cmd)
 {
     printf("uptime: %.2f\n", time_us_64() / 1000.);
@@ -155,10 +144,27 @@ void cmd_pi(const command_t *command)
         }
     }
 }
+
+void cmd_profiling(const command_t *command)
+{
+    for (int id = 0; id < NUM_OF_COUNTERS; ++id)
+    {
+        profiling_result_t res;
+        bool bIsOK = profiling_get(id, &res);
+        printf("%-10s", res.name);
+        printf("%-10s %-5u ", "count", res.num_of_measurements);
+        printf("%-2s %.2f %-5s ", "mean", res.profiling_avg_us, "us");
+        printf("%-2s %u %-5s\n", "max", res.profiling_max_us, "us");
+    }
+}
+
+void cmd_profiling_reset(const command_t *command)
+{
+    profiling_reset();
+}
+
 const api_command_t commands[] = {
     {"info", "device passport", cmd_info},
-    {"main_time_exec", "superloop iteration: average and maximum", cmd_main_time_exec},
-    {"main_time_reset", "reset maximum iteration", cmd_main_time_reset},
     {"uptime", "time since reset", cmd_uptime},
     {"led_enable", "turn led on", cmd_led_enable},
     {"led_disable", "turn led off", cmd_led_disable},
@@ -167,6 +173,9 @@ const api_command_t commands[] = {
     {"button", "button_info", cmd_button},
     {"pi_start", "start pi computing: [<terms>]", cmd_pi_start},
     {"pi", "computation info", cmd_pi},
+    {"profiling", "profiling info", cmd_profiling},
+    {"profiling_reset", "profiling reset", cmd_profiling_reset},
+
 };
 
 const uint command_count = sizeof(commands) / sizeof(commands[0]);
