@@ -31,6 +31,7 @@ typedef struct
     uint32_t manufacturer;
     uint32_t part;
     uint32_t revision;
+    char* pico_sdk;
 } device_info_t;
 
 extern struct device_info_t device_card;

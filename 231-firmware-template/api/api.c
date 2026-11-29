@@ -163,8 +163,20 @@ void cmd_profiling_reset(const command_t *command)
     profiling_reset();
 }
 
+void cmd_device_get_info(const command_t *command)
+{
+    device_info_t device_info;
+    device_get_info(&device_info);
+    // printf("project: %s\n", device_info.device_project);
+    // printf("repo: %s\n", DEVICE_REPO);
+    printf("board: %s\n", device_info.device_board);
+    printf("serial: %s\n", device_info.board_id);
+    printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n", device_info.manufacturer, device_info.part, device_info.revision);
+    printf("pico-sdk: %s\n", device_info.pico_sdk);
+}
+
 const api_command_t commands[] = {
-    {"info", "device passport", cmd_info},
+    {"device_get_info", "device info", cmd_device_get_info},
     {"uptime", "time since reset", cmd_uptime},
     {"led_enable", "turn led on", cmd_led_enable},
     {"led_disable", "turn led off", cmd_led_disable},
