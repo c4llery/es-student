@@ -4,8 +4,6 @@
 #define DEVICE_BOARD "unknown"
 #endif
 
-#include "pico/unique_id.h"
-
 void device_info(void);
 
 
