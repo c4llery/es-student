@@ -4,6 +4,7 @@
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/sio.h"
 #include "led-task.h"
+#include "systime/systime.h"
 
 const uint debounce_time_us = 20000;
 
@@ -59,12 +60,12 @@ void button_task_handle(void)
     case BUTTON_UNPRESSED:
         if (state)
         {
-            previous_toggle_us = time_us_32();
+            previous_toggle_us = systime_us();
             button_task_set_state(BUTTON_PRESSED_UNSURE);
         }
         break;
     case BUTTON_PRESSED_UNSURE:
-        now_us = time_us_32();
+        now_us = systime_us();
         if ((now_us - previous_toggle_us) >= debounce_time_us && state)
         {
             button_task_set_state(BUTTON_PRESSED);
@@ -79,13 +80,13 @@ void button_task_handle(void)
     case BUTTON_PRESSED:
         if (!state)
         {
-            previous_toggle_us = time_us_32();
+            previous_toggle_us = systime_us();
             button_task_set_state(BUTTON_UNPRESSED_UNSURE);
         }
         break;
 
     case BUTTON_UNPRESSED_UNSURE:
-        now_us = time_us_32();
+        now_us = systime_us();
         if ((now_us - previous_toggle_us) >= debounce_time_us && !state)
         {
             button_task_set_state(BUTTON_UNPRESSED);

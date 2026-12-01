@@ -14,6 +14,7 @@ void profiling_stopwatch_init(uint32_t id, const char *name)
     stopwatches[id].avg_sum = 0;
     stopwatches[id].profiling_max_us = 0;
 }
+
 #if PROFILING_ENABLED
 // начало замера итерации
 void profiling_start(uint32_t id)

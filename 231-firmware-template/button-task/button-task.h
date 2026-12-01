@@ -1,6 +1,5 @@
 #pragma once
 #include "pico/stdlib.h"
-#include <stdio.h>
 
 void button_task_init(void);
 void button_task_handle(void);

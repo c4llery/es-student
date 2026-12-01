@@ -1,6 +1,7 @@
 #include "pi-task.h"
 #include "pico/stdlib.h"
 #include <stdio.h>
+#include "systime/systime.h"
 
 bool pi_task_start(uint32_t n)
 {
@@ -33,7 +34,7 @@ void pi_task_handle(void)
 static void count_portion(void)
 {
     // Очередная порция членов ряда, но не дальше последнего
-    uint64_t iter_start = time_us_64();
+    uint64_t iter_start = systime_us();
     int end = pi_k + PI_TERMS_PER_CALL;
     if (end > pi_n)
     {
@@ -51,7 +52,7 @@ static void count_portion(void)
         pi_result = 4.0 * pi_sum;
         pi_task_set_state(PI_READY);
     }
-    compute_time_us += (time_us_64() - iter_start); // проверить!! что-то в курсе было про это
+    compute_time_us += (systime_us() - iter_start); // проверить!! что-то в курсе было про это
 }
 
 // Готов ли результат: если да, записать его по указателю
