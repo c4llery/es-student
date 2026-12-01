@@ -6,7 +6,6 @@
 
 #include "pico/unique_id.h"
 #include "pico/version.h"
-#include <stdio.h>
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/sysinfo.h"
 
