@@ -24,9 +24,6 @@ led_state_t led_task_get_state(void);
 // false — период не принят
 bool led_task_set_period_ms(uint32_t period_ms);
 
-// это внутренняя функция 
-static bool period_elapsed(uint64_t *last_us, uint64_t period_us);
-
 uint led_task_get_period_ms(void);
 
 void led_task_next_state(void);

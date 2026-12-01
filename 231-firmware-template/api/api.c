@@ -3,11 +3,11 @@
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/sio.h"
 #include <stdio.h>
-#include "log.h"
-#include "device.h"
+#include "logging/log.h"
+#include "device/device.h"
 #include <string.h>
-#include "profiling.h"
-#include "stdio-text-protocol.h"
+#include "profiling/profiling.h"
+#include "stdio-text-protocol/stdio-text-protocol.h"
 #include "api.h"
 #include <errno.h>
 #include <ctype.h>
@@ -40,7 +40,7 @@ static bool parse_u32(const char *text, uint32_t *value)
 
 void cmd_uptime(const command_t *cmd)
 {
-    printf("uptime: %.2f\n", time_us_64() / 1000.);
+    printf("uptime: %.2f ms\n", systime_ms());
 }
 
 void cmd_info(const command_t *cmd)
@@ -147,6 +147,7 @@ void cmd_pi(const command_t *command)
 
 void cmd_profiling(const command_t *command)
 {
+    #if PROFILING_ENABLED
     for (int id = 0; id < NUM_OF_COUNTERS; ++id)
     {
         profiling_result_t res;
@@ -156,6 +157,9 @@ void cmd_profiling(const command_t *command)
         printf("%-2s %.2f %-5s ", "mean", res.profiling_avg_us, "us");
         printf("%-2s %u %-5s\n", "max", res.profiling_max_us, "us");
     }
+    #else
+    printf("%s\n", "profiling is disabled in this build");
+    #endif
 }
 
 void cmd_profiling_reset(const command_t *command)

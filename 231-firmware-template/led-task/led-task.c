@@ -1,28 +1,10 @@
 #include "led-task.h"
 #include "pico/stdlib.h"
+#include "systime/systime.h"
 
 uint led_task_get_period_ms(void)
 {
     return half_period_ms * 2;
-}
-
-bool period_elapsed(uint64_t *last_us, uint64_t period_us)
-{
-    uint64_t now_us = time_us_64();
-
-    if (now_us - *last_us < period_us) {
-        return false;
-    }
-
-    // Следующее срабатывание отсчитывается от прошлого, а не от «сейчас»
-    *last_us += period_us;
-
-    // Отстали больше чем на период: не догонять, а начать отсчёт заново
-    if (now_us - *last_us >= period_us) {
-        *last_us = now_us;
-    }
-
-    return true;
 }
 
 void led_task_init()
@@ -46,7 +28,7 @@ void led_task_handle(void)
         // Светодиод уже установили, когда дали led_state_t state, делать нечего 
         break;
     case LED_STATE_BLINK:
-        if (period_elapsed(&last_toggle_us, half_period_ms * 1000))
+        if (systime_period_elapsed(&last_toggle_us, half_period_ms * 1000))
         {
             // меняем состояние на противоположное 
             gpio_put(PICO_DEFAULT_LED_PIN, !gpio_get(PICO_DEFAULT_LED_PIN));

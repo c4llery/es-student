@@ -1,10 +1,5 @@
 #pragma once
 
-#define DEVICE_NAME "es-cmd-usb"
-#define FIRMWARE_VERSION "1.1.0"
-#define DEVICE_PROJECT "231-firmware-template"
-#define DEVICE_REPO "https://github.com/c4llery/es-student"
-
 #ifndef DEVICE_BOARD
 #define DEVICE_BOARD "unknown"
 #endif
@@ -15,9 +10,6 @@
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/sysinfo.h"
 
-
-static const char *device_project = DEVICE_PROJECT; 
-static const char *device_board = DEVICE_BOARD; 
 void device_info(void);
 
 

@@ -1,4 +1,4 @@
-#include "profiling.h"
+#include "profiling/profiling.h"
 // замер в 1/256 долях микросекунды, чтобы среднее не теряло дробную часть
 #define FRACTION_SHIFT 8
 
@@ -14,7 +14,7 @@ void profiling_stopwatch_init(uint32_t id, const char *name)
     stopwatches[id].avg_sum = 0;
     stopwatches[id].profiling_max_us = 0;
 }
-
+#if PROFILING_ENABLED
 // начало замера итерации
 void profiling_start(uint32_t id)
 {
@@ -34,6 +34,7 @@ void profiling_stop(uint32_t id)
     }
     stopwatches[id].avg_sum += ((uint64_t)iteration_us << FRACTION_SHIFT);
 }
+#endif
 
 bool profiling_get(uint32_t id, profiling_result_t *result)
 {

@@ -1,7 +1,7 @@
 #include "pico/unique_id.h"
 #include "pico/version.h"
 #include "pico/stdlib.h"
-#include "device.h"
+#include "device/device.h"
 #include <stdio.h>
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/sysinfo.h"
@@ -9,7 +9,7 @@
 
 void device_get_info(device_info_t* info)
 {
-    info->device_project = DEVICE_PROJECT;
+    // info->device_project = FIRMWARE_PROJECT;
     info->device_board = DEVICE_BOARD;
     pico_get_unique_board_id_string(info->board_id, sizeof(info->board_id));
     volatile uint32_t *temp_id = (uint32_t *)(SYSINFO_BASE + SYSINFO_CHIP_ID_OFFSET);

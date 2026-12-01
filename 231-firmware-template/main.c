@@ -3,15 +3,15 @@
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/sio.h"
 #include <stdio.h>
-#include "log.h"
-#include "device.h"
+#include "logging/log.h"
+#include "device/device.h"
 #include <string.h>
-#include "profiling.h"
-#include "stdio-text-protocol.h"
-#include "api.h"
+#include "profiling/profiling.h"
+#include "stdio-text-protocol/stdio-text-protocol.h"
+#include "api/api.h"
 #include "led-task.h"
 #include "button-task.h"
-
+#include "firmware.h"
 enum {
     STOPWATCH_LOOP,
     STOPWATCH_COMMAND,
@@ -29,7 +29,7 @@ int main(){
     profiling_stopwatch_init(STOPWATCH_LED, "led");
     profiling_stopwatch_init(STOPWATCH_BUTTON, "button");
     profiling_stopwatch_init(STOPWATCH_PI, "pi");
-    LOG_INF("%s %s\n", DEVICE_NAME, FIRMWARE_VERSION);
+    LOG_INF("%s %s\n", FIRMWARE_NAME, FIRMWARE_VERSION);
     while (1)
     {
         profiling_start(STOPWATCH_LOOP);
