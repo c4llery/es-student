@@ -5,9 +5,6 @@
 #endif
 
 #include "pico/unique_id.h"
-#include "pico/version.h"
-#include "hardware/regs/addressmap.h"
-#include "hardware/regs/sysinfo.h"
 
 void device_info(void);
 
@@ -17,7 +14,7 @@ typedef struct
     char* device_project;
     char* device_board;
     char name[13];
-    char board_id[PICO_UNIQUE_BOARD_ID_SIZE_BYTES * 2 + 1];
+    char board_id[17];
     uint32_t chip_id;
     uint32_t manufacturer;
     uint32_t part;
