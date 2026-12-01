@@ -5,9 +5,8 @@
 #define PROFILING_ENABLED 1
 #endif
 
-
-#include "pico/types.h"
-#include "pico/stdlib.h"
+#include <stdint.h>
+#include <stdbool.h>
 
 #define NUM_OF_COUNTERS 5
 
