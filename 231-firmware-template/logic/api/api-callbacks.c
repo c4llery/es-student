@@ -3,6 +3,7 @@
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/sio.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include "logging/log.h"
 #include "device/device.h"
 #include <string.h>
@@ -14,6 +15,8 @@
 #include "led-task.h"
 #include "pi-task.h"
 #include "button-task.h"
+#include "api-commands.h"
+#include "systime/systime.h"
 
 // Число без знака из десятичной записи. false — в записи не только цифры
 // или число не помещается в uint32_t.
@@ -38,35 +41,35 @@ static bool parse_u32(const char *text, uint32_t *value)
     return true;
 }
 
-void cmd_uptime(const command_t *cmd)
+static void cmd_uptime(const command_t *cmd)
 {
     printf("uptime: %.2f ms\n", systime_ms());
 }
 
-void cmd_info(const command_t *cmd)
+static void cmd_info(const command_t *cmd)
 {
     device_info();
 }
 
-void cmd_led_enable(const command_t *cmd)
+static void cmd_led_enable(const command_t *cmd)
 {
     printf("led: on, period: %u ms\n", led_task_get_period_ms());
     led_task_set_state(LED_STATE_ON);
 }
 
-void cmd_led_disable(const command_t *cmd)
+static void cmd_led_disable(const command_t *cmd)
 {
     printf("led: off, period: %u ms\n", led_task_get_period_ms());
     led_task_set_state(LED_STATE_OFF);
 }
 
-void cmd_led_blink(const command_t *cmd)
+static void cmd_led_blink(const command_t *cmd)
 {
     printf("led: blink, period: %u ms\n", led_task_get_period_ms());
     led_task_set_state(LED_STATE_BLINK);
 }
 
-void cmd_led_period(const command_t *command)
+static void cmd_led_period(const command_t *command)
 {
     uint32_t period;
     if (command->argc != 1 || !parse_u32(command->argv[0], &period))
@@ -83,7 +86,7 @@ void cmd_led_period(const command_t *command)
     printf("new period: %u ms\n", period);
 }
 
-void cmd_button(const command_t *command)
+static void cmd_button(const command_t *command)
 {
     printf("button: ");
     if (button_task_is_pressed())
@@ -97,7 +100,7 @@ void cmd_button(const command_t *command)
     printf("presses: %u\n", button_task_get_press_count());
 }
 
-void cmd_pi_start(const command_t *command)
+static void cmd_pi_start(const command_t *command)
 {
     uint32_t pi_terms;
     if (pi_task_get_state() == PI_RUNNING)
@@ -123,7 +126,7 @@ void cmd_pi_start(const command_t *command)
     pi_task_start(pi_terms);
 }
 
-void cmd_pi(const command_t *command)
+static void cmd_pi(const command_t *command)
 {
     uint64_t exec_time_us;
     double result;
@@ -145,7 +148,7 @@ void cmd_pi(const command_t *command)
     }
 }
 
-void cmd_profiling(const command_t *command)
+static void cmd_profiling(const command_t *command)
 {
     #if PROFILING_ENABLED
     for (int id = 0; id < NUM_OF_COUNTERS; ++id)
@@ -162,12 +165,12 @@ void cmd_profiling(const command_t *command)
     #endif
 }
 
-void cmd_profiling_reset(const command_t *command)
+static void cmd_profiling_reset(const command_t *command)
 {
     profiling_reset();
 }
 
-void cmd_device_get_info(const command_t *command)
+static void cmd_device_get_info(const command_t *command)
 {
     device_info_t device_info;
     device_get_info(&device_info);
@@ -179,7 +182,7 @@ void cmd_device_get_info(const command_t *command)
     printf("pico-sdk: %s\n", device_info.pico_sdk);
 }
 
-const api_command_t commands[] = {
+const api_command_t api_commands[] = {
     {"device_get_info", "device info", cmd_device_get_info},
     {"uptime", "time since reset", cmd_uptime},
     {"led_enable", "turn led on", cmd_led_enable},
@@ -194,36 +197,5 @@ const api_command_t commands[] = {
 
 };
 
-const uint command_count = sizeof(commands) / sizeof(commands[0]);
+const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
 
-void api_handle(const command_t *command)
-{
-    if (command->truncated)
-    {
-        printf("error: command longer than 63 characters or 4 arguments\n");
-    }
-    else if (strcmp(command->name, "help") == 0)
-    {
-        printf("%-20s %s\n", "help", "list of commands");
-        for (int i = 0; i < command_count; i++)
-        {
-            printf("%-20s %s\n", commands[i].name, commands[i].help);
-        }
-    }
-    else
-    {
-        bool found = 0;
-        for (int i = 0; i < command_count; i++)
-        {
-            if (strcmp(command->name, commands[i].name) == 0)
-            {
-                found = 1;
-                commands[i].callback(command);
-            }
-        }
-        if (!found)
-        {
-            printf("error: unknown command '%s', try help\n", command->name);
-        }
-    }
-}

@@ -3,7 +3,6 @@
 
 #include <stdbool.h>
 #include <stdint.h>
-#include "hardware/gpio.h"
 
 typedef enum {
     LED_STATE_OFF,
@@ -20,9 +19,6 @@ led_state_t led_task_get_state(void);
 // false — период не принят
 bool led_task_set_period_ms(uint32_t period_ms);
 
-uint led_task_get_period_ms(void);
+uint32_t led_task_get_period_ms(void);
 
 void led_task_next_state(void);
-static led_state_t led_state;
-static uint64_t last_toggle_us = 0;
-static uint half_period_ms = 0;

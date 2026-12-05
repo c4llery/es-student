@@ -23,6 +23,3 @@ void stdio_text_protocol_init(void);
 // Читает один символ, не ожидая его. Когда строка закончена, возвращает
 // команду, иначе NULL. Команда действительна до следующего вызова.
 const command_t *stdio_text_protocol_handle(void);
-// Возвращает true, если строка непустая и команда из неё извлечена.
-// false — если строка пустая/из одних пробелов (тогда out не трогаем).
-static void parse_command(char *line, command_t *out);

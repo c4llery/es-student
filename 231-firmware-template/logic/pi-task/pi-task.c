@@ -3,6 +3,14 @@
 #include <stdio.h>
 #include "systime/systime.h"
 
+static uint32_t pi_k; // использование uint32_t, т.к граничные значения подходят и описаны в ТЗ
+static uint32_t pi_n;
+static double pi_sum;
+static double pi_sign;
+static double pi_result;
+static uint64_t compute_time_us;
+static pi_task_state_t pi_task_state;
+static void count_portion();
 bool pi_task_start(uint32_t n)
 {
     if (pi_task_state != PI_RUNNING)

@@ -3,10 +3,11 @@
 #include "hardware/gpio.h"
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/sio.h"
-#include "led-task.h"
 #include "systime/systime.h"
+#include "platform.h"
 
 const uint debounce_time_us = 20000;
+static uint num_presses = 0;
 
 typedef enum
 {
@@ -17,9 +18,8 @@ typedef enum
 } button_state_t;
 
 static button_state_t button_state;
+static button_task_callback_t callback_func;
 
-
-const uint BUTTON_PIN = 15;
 const uint DEBOUNCE_MS = 20;
 static uint32_t previous_toggle_us = 0;
 uint32_t now_us = 0;
@@ -30,12 +30,13 @@ static void button_task_set_state(button_state_t state)
     button_state = state;
 }
 
-void button_task_init(void)
+void button_task_init(button_task_callback_t on_press)
 {
-    gpio_init(BUTTON_PIN);
-    gpio_set_dir(BUTTON_PIN, GPIO_IN);
-    gpio_pull_up(BUTTON_PIN);
     button_task_set_state(BUTTON_UNPRESSED);
+    if (on_press != NULL)
+    {
+        callback_func = on_press;
+    }
 }
 
 
@@ -46,13 +47,13 @@ uint button_task_get_press_count(void)
 
 bool button_task_is_pressed(void)
 {
-    return !gpio_get(BUTTON_PIN);
+    return platform_button_read();
 }
 
 void button_task_handle(void)
 {
     // читаем уровень: нажатая кнопка замыкает вывод на землю и даёт ноль
-    bool state = !gpio_get(BUTTON_PIN);
+    bool state = platform_button_read();
     // читаем часы
 
     switch (button_state)
@@ -69,7 +70,10 @@ void button_task_handle(void)
         if ((now_us - previous_toggle_us) >= debounce_time_us && state)
         {
             button_task_set_state(BUTTON_PRESSED);
-            led_task_next_state();
+            if (callback_func != NULL)
+            {
+                callback_func();
+            }
             num_presses += 1;
         }
         else

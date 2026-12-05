@@ -13,4 +13,3 @@ typedef struct
 
 
 void api_handle(const command_t *command);
-static bool parse_u32(const char *text, uint32_t *value);

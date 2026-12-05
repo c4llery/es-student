@@ -10,6 +10,7 @@
 static char line[STDIO_TEXT_PROTOCOL_LINE_SIZE]; // пока так, но не уверен, что это хорошая идея 
 static uint line_length = 0; // пока так, но не уверен, что это хорошая идея 
 static command_t cmd;
+
 const command_t *stdio_text_protocol_handle(void)
 {
     

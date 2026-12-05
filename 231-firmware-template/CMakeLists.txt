@@ -13,20 +13,58 @@ target_compile_definitions(profiling PUBLIC
     PROFILING_ENABLED=0
 )
 
+# железо прибора: единственное место проекта с SDK
+add_library(platform STATIC
+    platform/platform.c
+)
+
+# путь к заголовкам — папка проекта, platform подключает pico_stdlib как PRIVATE;
+# через этот путь logic находит и firmware.h
+
+target_link_libraries(platform PRIVATE
+    pico_stdlib
+    systime
+)
+
+
+# логика прибора: задачи и команды, без SDK
+add_library(logic STATIC
+    # исходники api, led-task, button-task и pi-task
+    logic/api/api-callbacks.c
+    logic/api/api.c
+    logic/led-task/led-task.c
+    logic/button-task/button-task.c
+    logic/pi-task/pi-task.c
+)
+target_include_directories(logic PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/led-task
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/api
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/pi-task
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic/button-task
+    ${CMAKE_CURRENT_SOURCE_DIR}/platform
+)
+# путь к заголовкам — папка logic
+# stdio_text_protocol — PUBLIC, остальные библиотеки — PRIVATE
+target_link_libraries(logic 
+    PUBLIC
+        stdio_text_protocol
+    PRIVATE
+        pico_stdlib
+        device
+        profiling
+        logging
+        systime
+        platform
+)
+
+
 add_compile_options(-Wall)
 add_executable(${PROJECT_NAME} ${CMAKE_CURRENT_SOURCE_DIR}/main.c
-                        ${CMAKE_CURRENT_SOURCE_DIR}/api/api.c
-                        ${CMAKE_CURRENT_SOURCE_DIR}/led-task/led-task.c
-                        ${CMAKE_CURRENT_SOURCE_DIR}/button-task/button-task.c
-                        ${CMAKE_CURRENT_SOURCE_DIR}/pi-task/pi-task.c
                         )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/api
-    ${CMAKE_CURRENT_SOURCE_DIR}/led-task
-    ${CMAKE_CURRENT_SOURCE_DIR}/button-task
-    ${CMAKE_CURRENT_SOURCE_DIR}/pi-task
-    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/logic
+    ${CMAKE_CURRENT_SOURCE_DIR}/platform
 )
 
 target_link_libraries(${PROJECT_NAME}
@@ -36,6 +74,7 @@ target_link_libraries(${PROJECT_NAME}
     profiling
     stdio_text_protocol
     systime
+    logic
     pico_unique_id)
 
 

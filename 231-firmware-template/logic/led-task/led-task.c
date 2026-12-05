@@ -1,17 +1,20 @@
 #include "led-task.h"
 #include "pico/stdlib.h"
 #include "systime/systime.h"
+#include "platform.h"
 
-uint led_task_get_period_ms(void)
+static led_state_t led_state;
+static uint64_t last_toggle_us = 0;
+static uint half_period_ms = 0;
+
+uint32_t led_task_get_period_ms(void)
 {
     return half_period_ms * 2;
 }
 
 void led_task_init()
 {
-    // настраиваем вывод светодиода
-    gpio_init(PICO_DEFAULT_LED_PIN);
-    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
+    // настраиваем вывод светодиода - перенесено в platform.c
     //период 1000 мс
     half_period_ms = 500;
     // состояние «мигает»
@@ -31,7 +34,7 @@ void led_task_handle(void)
         if (systime_period_elapsed(&last_toggle_us, half_period_ms * 1000))
         {
             // меняем состояние на противоположное 
-            gpio_put(PICO_DEFAULT_LED_PIN, !gpio_get(PICO_DEFAULT_LED_PIN));
+            platform_led_set(!platform_led_get());
         }
     default:
         break;
@@ -47,11 +50,11 @@ void led_task_set_state(led_state_t state)
     {
         case LED_STATE_OFF:
             // гасим светодиод
-            gpio_put(PICO_DEFAULT_LED_PIN, false);
+            platform_led_set(false);
             break;
         case LED_STATE_ON:
             // зажигаем светодиод
-            gpio_put(PICO_DEFAULT_LED_PIN, true);
+            platform_led_set(true);
             break;
         case LED_STATE_BLINK:
             // Первое включение - на ближайшей итерации 
