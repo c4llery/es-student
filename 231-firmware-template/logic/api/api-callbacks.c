@@ -44,11 +44,6 @@ static void cmd_uptime(const command_t *cmd)
     printf("uptime: %llu ms\n", systime_ms());
 }
 
-static void cmd_info(const command_t *cmd)
-{
-    device_info();
-}
-
 static void cmd_led_enable(const command_t *cmd)
 {
     printf("led: on, period: %u ms\n", led_task_get_period_ms());
@@ -168,7 +163,7 @@ static void cmd_profiling_reset(const command_t *command)
     profiling_reset();
 }
 
-static void cmd_device_get_info(const command_t *command)
+static void cmd_info(const command_t *command)
 {
     device_info_t device_info;
     device_get_info(&device_info);
@@ -181,7 +176,7 @@ static void cmd_device_get_info(const command_t *command)
 }
 
 const api_command_t api_commands[] = {
-    {"device_get_info", "device info", cmd_device_get_info},
+    {"info", "device passport", cmd_info},
     {"uptime", "time since reset", cmd_uptime},
     {"led_enable", "turn led on", cmd_led_enable},
     {"led_disable", "turn led off", cmd_led_disable},
