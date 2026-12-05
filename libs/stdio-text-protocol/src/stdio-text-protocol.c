@@ -7,9 +7,9 @@
 #include <stdio.h>
 
 
-static char line[STDIO_TEXT_PROTOCOL_LINE_SIZE]; // пока так, но не уверен, что это хорошая идея 
-static uint line_length = 0; // пока так, но не уверен, что это хорошая идея 
-static command_t cmd;
+static char line[STDIO_TEXT_PROTOCOL_LINE_SIZE]; // строка
+static uint line_length = 0; // длина строки  
+static command_t cmd; // структура команды, куда будем её записывать 
 
 const command_t *stdio_text_protocol_handle(void)
 {
@@ -29,45 +29,50 @@ const command_t *stdio_text_protocol_handle(void)
         putchar('\n');
         LOG_DBG("got %s\n", line);
         
+        // начальная инициализация структуры команды 
         cmd.name = NULL;
         cmd.argc = 0;
         cmd.truncated = false;
+        //
+        
+        // добавляем 0 в конец строки 
         line[line_length] = '\0';
+        // если длина строки больше 0
         if (line_length > 0)
         { 
+            // будем посимвольно смотреть команду 
             char *p = line;
-            uint command_id = 0;
-            cmd.name = p;
+            uint arg_id = 0; // номер параметра 
+            cmd.name = p; // первое слово - имя команды 
 
-            while (*p != '\0')
+            while (*p != '\0') // пока не уберём все пробелы из начала 
             {
-                if (*p == ' ' || *p == '\r' || *p == '\n')
+                if (*p == ' ' || *p == '\r' || *p == '\n') // если символ - это пробел или переход на другую строку 
                 {
-                    *p = '\0';
-                    if (command_id <= STDIO_TEXT_PROTOCOL_MAX_ARGS - 1)
+                    *p = '\0'; // убираем символ 
+                    if (arg_id <= STDIO_TEXT_PROTOCOL_MAX_ARGS - 1) // если текущий айди параметра подходит
                     {
-
-                        if (*(p+1) != ' ' && *(p+1) != '\0')
+                        if (*(p+1) != ' ' && *(p+1) != '\0') // если следующий символ не пробел и не конец строки 
                         {
-                            cmd.argv[command_id] = p + 1;
-                            command_id += 1;
-                            cmd.argc += 1;
+                            cmd.argv[arg_id] = p + 1; // добавляем новый параметр к аргументам
+                            arg_id += 1; // увеличиваем айди аргумента
+                            cmd.argc += 1; // увеличиваем число аргумента 
                         }
                     }
-                    else
+                    else // иначе
                     {
-                        cmd.truncated = true;
-                        line_length = 0;
-                        return &cmd;
+                        cmd.truncated = true; // помечаем команду неполной 
+                        line_length = 0; // зануляем строку 
+                        return &cmd; // возвращаем &cmd
                     }
                 }
-                p += 1;
+                p += 1; // увеличиваем указатель на символ 
             }
-            // printf("name = %s\r\n", cmd.name);
-            // for (int i = 0; i < command_id; i+=1)
-            // {
-            //     printf("argv[%u] = %s\r\n", i, cmd.argv[i]);
-            // }
+        }
+        else // если длина нулевая 
+        {
+            line_length = 0;
+            return NULL;
         }
         line_length = 0;
         return &cmd;

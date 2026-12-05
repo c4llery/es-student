@@ -16,6 +16,8 @@ const uint LED_PIN = 25;
 // запускает стандартный ввод-вывод и настраивает выводы
 void platform_init(void)
 {
+    stdio_init_all();   
+     
     // настраиваем вывод светодиода
     gpio_init(PICO_DEFAULT_LED_PIN);
     gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);

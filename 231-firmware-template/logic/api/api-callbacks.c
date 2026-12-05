@@ -15,6 +15,7 @@
 #include "api-commands.h"
 #include "systime/systime.h"
 
+
 // Число без знака из десятичной записи. false — в записи не только цифры
 // или число не помещается в uint32_t.
 static bool parse_u32(const char *text, uint32_t *value)
@@ -40,7 +41,7 @@ static bool parse_u32(const char *text, uint32_t *value)
 
 static void cmd_uptime(const command_t *cmd)
 {
-    printf("uptime: %.2f ms\n", systime_ms());
+    printf("uptime: %llu ms\n", systime_ms());
 }
 
 static void cmd_info(const command_t *cmd)
