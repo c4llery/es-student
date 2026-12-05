@@ -49,7 +49,6 @@ target_link_libraries(logic
     PUBLIC
         stdio_text_protocol
     PRIVATE
-        pico_stdlib
         device
         profiling
         logging

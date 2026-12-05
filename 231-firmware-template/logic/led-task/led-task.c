@@ -1,11 +1,11 @@
 #include "led-task.h"
-#include "pico/stdlib.h"
 #include "systime/systime.h"
 #include "platform.h"
 
+
 static led_state_t led_state;
 static uint64_t last_toggle_us = 0;
-static uint half_period_ms = 0;
+static uint32_t half_period_ms = 0;
 
 uint32_t led_task_get_period_ms(void)
 {

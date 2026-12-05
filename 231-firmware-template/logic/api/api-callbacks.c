@@ -1,12 +1,9 @@
-#include "pico/stdlib.h"
-#include "hardware/gpio.h"
-#include "hardware/regs/addressmap.h"
-#include "hardware/regs/sio.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include "logging/log.h"
 #include "device/device.h"
 #include <string.h>
+#include <stdint.h>
 #include "profiling/profiling.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
 #include "api.h"

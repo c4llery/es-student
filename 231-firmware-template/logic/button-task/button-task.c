@@ -1,13 +1,9 @@
 #include "button-task.h"
-#include "pico/stdlib.h"
-#include "hardware/gpio.h"
-#include "hardware/regs/addressmap.h"
-#include "hardware/regs/sio.h"
 #include "systime/systime.h"
 #include "platform.h"
-
-const uint debounce_time_us = 20000;
-static uint num_presses = 0;
+#include <stddef.h>
+const uint32_t debounce_time_us = 20000;
+static uint32_t num_presses = 0;
 
 typedef enum
 {
@@ -20,7 +16,7 @@ typedef enum
 static button_state_t button_state;
 static button_task_callback_t callback_func;
 
-const uint DEBOUNCE_MS = 20;
+const uint32_t DEBOUNCE_MS = 20;
 static uint32_t previous_toggle_us = 0;
 uint32_t now_us = 0;
 
@@ -33,14 +29,11 @@ static void button_task_set_state(button_state_t state)
 void button_task_init(button_task_callback_t on_press)
 {
     button_task_set_state(BUTTON_UNPRESSED);
-    if (on_press != NULL)
-    {
-        callback_func = on_press;
-    }
+    callback_func = on_press;
 }
 
 
-uint button_task_get_press_count(void)
+uint32_t button_task_get_press_count(void)
 {
     return num_presses;
 }

@@ -1,5 +1,5 @@
 #pragma once
-
+#include <stdint.h>
 #ifndef DEVICE_BOARD
 #define DEVICE_BOARD "unknown"
 #endif

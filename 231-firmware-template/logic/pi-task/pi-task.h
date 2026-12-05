@@ -1,6 +1,7 @@
 #pragma once
-#include "pico/stdlib.h"
 
+#include <stdbool.h>
+#include <stdint.h>
 // прикидка: за член ряда 4 операции с double, 175 + 110 + 190 +110 = 585 тактов;
 // 100 членов по 585 тактов при 125 МГц — около 4,7 мс
 #define PI_TERMS_PER_CALL 100

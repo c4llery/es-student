@@ -1,5 +1,4 @@
 #include "pi-task.h"
-#include "pico/stdlib.h"
 #include <stdio.h>
 #include "systime/systime.h"
 
@@ -10,7 +9,7 @@ static double pi_sign;
 static double pi_result;
 static uint64_t compute_time_us;
 static pi_task_state_t pi_task_state;
-static void count_portion();
+
 bool pi_task_start(uint32_t n)
 {
     if (pi_task_state != PI_RUNNING)
@@ -23,20 +22,6 @@ bool pi_task_start(uint32_t n)
         return true;
     }
     return false;
-}
-
-void pi_task_handle(void)
-{
-    switch (pi_task_state)
-    {
-    case PI_NOT_LAUNCHED:
-        break;
-    case PI_RUNNING:
-        count_portion();
-        break;
-    case PI_READY:
-        break;
-    }
 }
 
 static void count_portion(void)
@@ -83,4 +68,18 @@ pi_task_state_t pi_task_get_state(void)
 void pi_task_set_state(pi_task_state_t state)
 {
     pi_task_state = state;
+}
+
+void pi_task_handle(void)
+{
+    switch (pi_task_state)
+    {
+    case PI_NOT_LAUNCHED:
+        break;
+    case PI_RUNNING:
+        count_portion();
+        break;
+    case PI_READY:
+        break;
+    }
 }
