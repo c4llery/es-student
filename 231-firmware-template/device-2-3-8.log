@@ -1,0 +1,157 @@
+задание: 2.3.8
+проект: 231-firmware-template
+устройство: 2e8a:000a
+серийный номер: 5303284720AA481C
+порт: /dev/ttyACM0
+начало: 2026-12-05T18:44:02
+   0.000 --> 
+   0.051 <-- dbg stdio_text_protocol_handle:30 got
+   0.051 <-- error: unknown command '', try help
+   0.504 --> help
+   0.504 <-- help
+   0.504 <-- dbg stdio_text_protocol_handle:30 got help
+   0.504 <-- help                 list of commands
+   0.504 <-- device_get_info      device info
+   0.504 <-- uptime               time since reset
+   0.504 <-- led_enable           turn led on
+   0.504 <-- led_disable          turn led off
+   0.505 <-- led_blink            led blinking
+   0.505 <-- led_period           set led period: [period_ms]
+   0.505 <-- button               button_info
+   0.505 <-- pi_start             start pi computing: [<terms>]
+   0.505 <-- pi                   computation info
+   0.505 <-- profiling            profiling info
+   0.555 <-- profiling_reset      profiling reset
+   1.511 --> info
+   1.561 <-- info
+   1.561 <-- dbg stdio_text_protocol_handle:30 got info
+   1.561 <-- error: unknown command 'info', try help
+   2.516 --> uptime
+   2.566 <-- uptime
+   2.566 <-- dbg stdio_text_protocol_handle:30 got uptime
+   2.566 <-- uptime: 0.00 ms
+   3.521 -->    uptime    
+   3.572 <-- uptime
+   3.572 <-- dbg stdio_text_protocol_handle:30 got    uptime
+   3.572 <-- error: unknown command '', try help
+   4.527 --> upx<BS>time
+   4.577 <-- upx<BS> <BS>time
+   4.577 <-- dbg stdio_text_protocol_handle:30 got uptimeime
+   4.577 <-- uptime: 0.00 ms
+   5.536 --> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   5.536 <-- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxerror: command longer than 63 characters or 4 arguments
+   5.536 <-- xxxxxx
+   5.536 <-- dbg stdio_text_protocol_handle:30 got xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   5.587 <-- error: unknown command 'xxxxxx', try help
+   6.542 --> led_period 1 2 3 4 5
+   6.593 <-- led_period 1 2 3 4 5
+   6.593 <-- dbg stdio_text_protocol_handle:30 got led_period 1 2 3 4 5xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   6.593 <-- error: command longer than 63 characters or 4 arguments
+   7.548 --> blink
+   7.598 <-- blink
+   7.598 <-- dbg stdio_text_protocol_handle:30 got blinkeriod
+   7.598 <-- error: unknown command 'blink', try help
+   8.553 --> led_enable
+   8.604 <-- led_enable
+   8.604 <-- dbg stdio_text_protocol_handle:30 got led_enable
+   8.604 <-- led: on, period: 1000 ms
+   9.560 --> led_disable
+   9.610 <-- led_disable
+   9.610 <-- dbg stdio_text_protocol_handle:30 got led_disable1
+   9.610 <-- led: off, period: 1000 ms
+  10.565 --> led_period 2000
+  10.616 <-- led_period 2000
+  10.616 <-- dbg stdio_text_protocol_handle:30 got led_period 20003
+  10.616 <-- new period: 2000 ms
+  11.571 --> led_blink
+  11.622 <-- led_blink
+  11.622 <-- dbg stdio_text_protocol_handle:30 got led_blinkd
+  11.622 <-- led: blink, period: 2000 ms
+  12.577 --> led_period
+  12.627 <-- led_period
+  12.628 <-- dbg stdio_text_protocol_handle:30 got led_period
+  12.628 <-- usage led_period <period_ms>
+  13.583 --> led_period 5x
+  13.634 <-- led_period 5x
+  13.634 <-- dbg stdio_text_protocol_handle:30 got led_period 5x00
+  13.634 <-- usage led_period <period_ms>
+  14.589 --> led_period -1
+  14.639 <-- led_period -1
+  14.639 <-- dbg stdio_text_protocol_handle:30 got led_period -1
+  14.639 <-- usage led_period <period_ms>
+  15.595 --> led_period 4294967296
+  15.645 <-- led_period 4294967296
+  15.645 <-- dbg stdio_text_protocol_handle:30 got led_period 4294967296xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  15.645 <-- usage led_period <period_ms>
+  16.601 --> led_period 0
+  16.651 <-- led_period 0
+  16.651 <-- dbg stdio_text_protocol_handle:30 got led_period 0294967296
+  16.651 <-- new period: 0 ms
+  17.606 --> led_period 1000
+  17.656 <-- led_period 1000
+  17.656 <-- dbg stdio_text_protocol_handle:30 got led_period 1000967296
+  17.656 <-- new period: 1000 ms
+  18.612 --> button
+  18.662 <-- button
+  18.662 <-- dbg stdio_text_protocol_handle:30 got buttonriod
+  18.662 <-- button: released
+  18.662 <-- presses: 0
+  19.618 --> pi
+  19.668 <-- pi
+  19.668 <-- dbg stdio_text_protocol_handle:30 got pitton
+  19.668 <-- pi: not running
+  20.624 --> pi_start 0
+  20.674 <-- pi_start 0
+  20.674 <-- dbg stdio_text_protocol_handle:30 got pi_start 0
+  21.630 --> pi_start 5x
+  21.680 <-- pi_start 5x
+  21.680 <-- dbg stdio_text_protocol_handle:30 got pi_start 5x1000
+  21.680 <-- error: usage pi_start [<terms>]
+  21.680 <-- 1
+  22.636 --> pi_start 10 20
+  22.686 <-- pi_start 10 20
+  22.686 <-- dbg stdio_text_protocol_handle:30 got pi_start 10 200
+  22.686 <-- error: usage pi_start [<terms>]
+  22.686 <-- 2
+  23.642 --> profiling_reset
+  23.693 <-- profiling_reset
+  23.693 <-- dbg stdio_text_protocol_handle:30 got profiling_reset
+  24.650 --> pi_start
+  24.700 <-- pi_start
+  24.700 <-- dbg stdio_text_protocol_handle:30 got pi_startg_reset
+  25.154 --> pi
+  25.205 <-- pi
+  25.205 <-- dbg stdio_text_protocol_handle:30 got pi_start
+  25.205 <-- pi: running
+  25.658 --> pi_start 1000
+  25.708 <-- pi_start 1000
+  25.708 <-- dbg stdio_text_protocol_handle:30 got pi_start 1000et
+  25.708 <-- error: pi is busy
+  26.161 --> uptime
+  26.212 <-- uptime
+  26.212 <-- dbg stdio_text_protocol_handle:30 got uptimert
+  26.212 <-- uptime: 0.00 ms
+  26.665 --> p
+  32.698 --> i
+  32.748 <-- pi
+  32.748 <-- dbg stdio_text_protocol_handle:30 got pitime
+  32.748 <-- pi: 3.14159165 in 4697870 ms
+  33.704 --> profiling
+  33.754 <-- profiling
+  33.754 <-- dbg stdio_text_protocol_handle:30 got profiling1000
+  33.754 <-- profiling is disabled in this build
+  34.710 --> pi_start 100000
+  34.760 <-- pi_start 100000
+  34.760 <-- dbg stdio_text_protocol_handle:30 got pi_start 100000
+  35.716 --> pi
+  35.766 <-- pi
+  35.766 <-- dbg stdio_text_protocol_handle:30 got pi_start
+  35.766 <-- pi: 3.14158265 in 5166634 ms
+  36.723 --> profiling_reset
+  36.774 <-- profiling_reset
+  36.774 <-- dbg stdio_text_protocol_handle:30 got profiling_reset
+  37.728 --> profiling
+  37.778 <-- profiling
+  37.779 <-- dbg stdio_text_protocol_handle:30 got profiling_reset
+  37.779 <-- profiling is disabled in this build
+итог: отправлено кадров 36, принято строк 114

@@ -20,6 +20,7 @@ enum {
 };
 
 int main(){
+    platform_init();
     stdio_init_all();    
     led_task_init();
     button_task_init(led_task_next_state);

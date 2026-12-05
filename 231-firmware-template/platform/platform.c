@@ -10,6 +10,7 @@
 // тоже знает только platform.c. Логики в platform нет, каждая функция занимает одну-две строки.
 // Переведите led-task на platform_led_set(), button-task на platform_button_read(), а main.c на platform_init().
 const uint BUTTON_PIN = 15;
+const uint LED_PIN = 25;
 
 
 // запускает стандартный ввод-вывод и настраивает выводы
