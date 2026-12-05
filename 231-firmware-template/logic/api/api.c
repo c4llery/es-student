@@ -1,3 +1,4 @@
+#include "api.h"
 #include "api-commands.h"
 
 void api_handle(const command_t *command)
