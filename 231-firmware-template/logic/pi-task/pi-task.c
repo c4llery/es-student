@@ -14,12 +14,13 @@ bool pi_task_start(uint32_t n)
 {
     if (pi_task_state != PI_RUNNING)
     {
+        uint64_t start = systime_us();
         pi_n = n;
         pi_k = 0;
         pi_sum = 0.0;
         pi_sign = 1.0;
         pi_task_set_state(PI_RUNNING);
-        compute_time_us = 0;
+        compute_time_us = systime_us() - start;
         return true;
     }
     return false;
@@ -46,7 +47,7 @@ static void count_portion(void)
         pi_result = 4.0 * pi_sum;
         pi_task_set_state(PI_READY);
     }
-    compute_time_us += (systime_us() - iter_start); // проверить!! что-то в курсе было про это
+    compute_time_us += (systime_us() - iter_start); 
 }
 
 // Готов ли результат: если да, записать его по указателю
