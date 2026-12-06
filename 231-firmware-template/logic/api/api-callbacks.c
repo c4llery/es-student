@@ -166,10 +166,10 @@ static void cmd_profiling(const command_t *command)
     {
         profiling_result_t res;
         bool bIsOK = profiling_get(id, &res);
-        printf("%-10s", res.name);
-        printf("%-10s %-5u ", "count", res.num_of_measurements);
-        printf("%-2s %.2f %-5s ", "mean", res.profiling_avg_us, "us");
-        printf("%-2s %llu %-7s \n", "max", res.profiling_max_us, "us");
+        printf("%-15s ", res.name);
+        printf("%-s %-u ", "count", res.num_of_measurements);
+        printf("%-s %-.2f %-s ", "mean", res.profiling_avg_us, "us");
+        printf("%-s %-llu %-s \n", "max", res.profiling_max_us, "us");
     }
     #else
     printf("%s\n", "profiling is disabled in this build");
