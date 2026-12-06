@@ -128,7 +128,7 @@ static void cmd_pi_start(const command_t *command)
         printf("%u\n", command->argc);
         return;
     }
-    else if (command->argv[0] <= 0)
+    else if (pi_terms <= 0)
     {
         printf("error: terms must be greater than 0\n");
         return;
