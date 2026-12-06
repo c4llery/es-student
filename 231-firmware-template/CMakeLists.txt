@@ -10,7 +10,7 @@ add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
 # выключатель профилирования: 0 — вызовов секундомеров в образе нет
 target_compile_definitions(profiling PUBLIC
-    PROFILING_ENABLED=0
+    PROFILING_ENABLED=1
 )
 
 # железо прибора: единственное место проекта с SDK

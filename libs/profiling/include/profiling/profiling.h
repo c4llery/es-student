@@ -14,8 +14,8 @@ typedef struct
 {
     char* name;
     uint32_t num_of_measurements;
-    uint32_t profiling_max_us;
-    uint32_t previous_us;
+    uint64_t profiling_max_us;
+    uint64_t previous_us;
     uint64_t avg_sum;
     float profiling_avg_us;
 

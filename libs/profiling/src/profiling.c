@@ -1,4 +1,5 @@
 #include "profiling/profiling.h"
+#include "systime/systime.h"
 // замер в 1/256 долях микросекунды, чтобы среднее не теряло дробную часть
 #define FRACTION_SHIFT 8
 
@@ -21,13 +22,13 @@ void profiling_start(uint32_t id)
 {
     // замер какой-то функции (или набора) в итерации
     // старт замера
-    stopwatches[id].previous_us = time_us_32();
+    stopwatches[id].previous_us = systime_us();
     stopwatches[id].num_of_measurements += 1;
 }
 
 void profiling_stop(uint32_t id)
 {
-    uint32_t now_us = time_us_32();
+    uint32_t now_us = systime_us();
     uint32_t iteration_us = now_us - stopwatches[id].previous_us;
     if (iteration_us >= stopwatches[id].profiling_max_us)
     {
