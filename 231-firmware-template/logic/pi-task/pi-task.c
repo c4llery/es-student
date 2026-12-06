@@ -9,18 +9,17 @@ static double pi_sign;
 static double pi_result;
 static uint64_t compute_time_us;
 static pi_task_state_t pi_task_state;
-static uint64_t compute_start_us;
 bool pi_task_start(uint32_t n)
 {
     if (pi_task_state != PI_RUNNING)
     {
-        uint64_t start = systime_us();
+        uint64_t start_us = systime_us();
         pi_n = n;
         pi_k = 0;
         pi_sum = 0.0;
         pi_sign = 1.0;
         pi_task_set_state(PI_RUNNING);
-        compute_start_us = systime_us() - start;
+        compute_time_us = systime_us() - start_us;
         return true;
     }
     return false;
