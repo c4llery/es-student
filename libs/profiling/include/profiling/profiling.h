@@ -12,7 +12,7 @@
 
 typedef struct 
 {
-    char* name;
+    const char* name;
     uint32_t num_of_measurements;
     uint64_t profiling_max_us;
     uint64_t previous_us;
