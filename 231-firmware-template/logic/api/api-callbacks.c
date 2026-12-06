@@ -101,11 +101,11 @@ static void cmd_button(const command_t *command)
     printf("button: ");
     if (button_task_is_pressed())
     {
-        printf("pressed\n");
+        printf("pressed, ");
     }
     else
     {
-        printf("released\n");
+        printf("released, ");
     }
     printf("presses %u\n", button_task_get_press_count());
 }
