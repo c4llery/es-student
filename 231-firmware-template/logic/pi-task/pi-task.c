@@ -20,7 +20,7 @@ bool pi_task_start(uint32_t n)
         pi_sum = 0.0;
         pi_sign = 1.0;
         pi_task_set_state(PI_RUNNING);
-        compute_start_us = systime_us();
+        compute_start_us = systime_us() - start;
         return true;
     }
     return false;
