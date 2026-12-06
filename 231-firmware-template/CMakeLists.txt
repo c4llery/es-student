@@ -20,11 +20,11 @@ add_library(platform STATIC
 
 # путь к заголовкам — папка проекта, platform подключает pico_stdlib как PRIVATE;
 # через этот путь logic находит и firmware.h
-
 target_link_libraries(platform PRIVATE
     pico_stdlib
     systime
 )
+
 
 
 # логика прибора: задачи и команды, без SDK
@@ -42,6 +42,7 @@ target_include_directories(logic PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/logic/pi-task
     ${CMAKE_CURRENT_SOURCE_DIR}/logic/button-task
     ${CMAKE_CURRENT_SOURCE_DIR}/platform
+    ${CMAKE_CURRENT_SOURCE_DIR}
 )
 # путь к заголовкам — папка logic
 # stdio_text_protocol — PUBLIC, остальные библиотеки — PRIVATE

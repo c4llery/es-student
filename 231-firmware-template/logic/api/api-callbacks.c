@@ -14,6 +14,7 @@
 #include "button-task.h"
 #include "api-commands.h"
 #include "systime/systime.h"
+#include "firmware.h"
 
 
 // Число без знака из десятичной записи. false — в записи не только цифры
@@ -167,8 +168,11 @@ static void cmd_info(const command_t *command)
 {
     device_info_t device_info;
     device_get_info(&device_info);
+    printf("name: %s\n", FIRMWARE_NAME);
+    printf("version: %s\n", FIRMWARE_VERSION);
+    printf("project: %s\n", FIRMWARE_PROJECT);
+    printf("repo: %s\n", FIRMWARE_REPO);
     // printf("project: %s\n", device_info.device_project);
-    // printf("repo: %s\n", DEVICE_REPO);
     printf("board: %s\n", device_info.device_board);
     printf("serial: %s\n", device_info.board_id);
     printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n", device_info.manufacturer, device_info.part, device_info.revision);

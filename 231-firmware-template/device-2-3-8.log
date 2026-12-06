@@ -3,154 +3,126 @@
 устройство: 2e8a:000a
 серийный номер: 5303284720AA481C
 порт: /dev/ttyACM0
-начало: 2026-12-05T20:14:29
+начало: 2026-12-06T10:35:45
    0.000 --> 
-   0.051 <-- dbg stdio_text_protocol_handle:30 got
-   0.503 --> help
-   0.504 <-- help
-   0.504 <-- dbg stdio_text_protocol_handle:30 got help
-   0.504 <-- help                 list of commands
-   0.504 <-- device_get_info      device info
-   0.504 <-- uptime               time since reset
-   0.504 <-- led_enable           turn led on
-   0.504 <-- led_disable          turn led off
+   0.504 --> help
+   0.505 <-- help
+   0.505 <-- help                 list of commands
+   0.505 <-- info                 device passport
+   0.505 <-- uptime               time since reset
+   0.505 <-- led_enable           turn led on
+   0.505 <-- led_disable          turn led off
    0.505 <-- led_blink            led blinking
-   0.505 <-- led_period           set led period: [period_ms]
-   0.505 <-- button               button_info
-   0.505 <-- pi_start             start pi computing: [<terms>]
-   0.505 <-- pi                   computation info
-   0.505 <-- profiling            profiling info
+   0.555 <-- led_period           set led period: [period_ms]
+   0.555 <-- button               button_info
+   0.555 <-- pi_start             start pi computing: [<terms>]
+   0.555 <-- pi                   computation info
+   0.555 <-- profiling            profiling info
    0.555 <-- profiling_reset      profiling reset
    1.509 --> info
-   1.560 <-- info
-   1.560 <-- dbg stdio_text_protocol_handle:30 got info
-   1.560 <-- error: unknown command 'info', try help
-   2.515 --> uptime
-   2.565 <-- uptime
-   2.565 <-- dbg stdio_text_protocol_handle:30 got uptime
-   2.565 <-- uptime: 7055 ms
-   3.521 -->    uptime    
-   3.571 <-- uptime
-   3.571 <-- dbg stdio_text_protocol_handle:30 got    uptime
-   3.571 <-- error: unknown command '', try help
-   4.527 --> upx<BS>time
-   4.577 <-- upx<BS> <BS>time
-   4.577 <-- dbg stdio_text_protocol_handle:30 got uptimeime
-   4.577 <-- uptime: 9067 ms
-   5.535 --> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-   5.536 <-- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxerror: command longer than 63 characters or 4 arguments
-   5.536 <-- xxxxxx
-   5.536 <-- dbg stdio_text_protocol_handle:30 got xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-   5.586 <-- error: unknown command 'xxxxxx', try help
-   6.542 --> led_period 1 2 3 4 5
-   6.592 <-- led_period 1 2 3 4 5
-   6.592 <-- dbg stdio_text_protocol_handle:30 got led_period 1 2 3 4 5xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-   6.592 <-- error: command longer than 63 characters or 4 arguments
-   7.548 --> blink
-   7.598 <-- blink
-   7.598 <-- dbg stdio_text_protocol_handle:30 got blinkeriod
-   7.598 <-- error: unknown command 'blink', try help
-   8.554 --> led_enable
-   8.604 <-- led_enable
-   8.604 <-- dbg stdio_text_protocol_handle:30 got led_enable
-   8.604 <-- led: on, period: 1000 ms
-   9.560 --> led_disable
-   9.610 <-- led_disable
-   9.610 <-- dbg stdio_text_protocol_handle:30 got led_disable1
-   9.610 <-- led: off, period: 1000 ms
-  10.565 --> led_period 2000
-  10.615 <-- led_period 2000
-  10.615 <-- dbg stdio_text_protocol_handle:30 got led_period 20003
-  10.615 <-- new period: 2000 ms
-  11.571 --> led_blink
-  11.621 <-- led_blink
-  11.621 <-- dbg stdio_text_protocol_handle:30 got led_blinkd
-  11.621 <-- led: blink, period: 2000 ms
-  12.577 --> led_period
-  12.627 <-- led_period
-  12.627 <-- dbg stdio_text_protocol_handle:30 got led_period
-  12.627 <-- usage led_period <period_ms>
-  13.583 --> led_period 5x
-  13.633 <-- led_period 5x
-  13.633 <-- dbg stdio_text_protocol_handle:30 got led_period 5x00
-  13.633 <-- usage led_period <period_ms>
-  14.589 --> led_period -1
-  14.639 <-- led_period -1
-  14.639 <-- dbg stdio_text_protocol_handle:30 got led_period -1
-  14.639 <-- usage led_period <period_ms>
-  15.594 --> led_period 4294967296
-  15.645 <-- led_period 4294967296
-  15.645 <-- dbg stdio_text_protocol_handle:30 got led_period 4294967296xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-  15.645 <-- usage led_period <period_ms>
-  16.600 --> led_period 0
-  16.651 <-- led_period 0
-  16.651 <-- dbg stdio_text_protocol_handle:30 got led_period 0294967296
-  16.651 <-- new period: 0 ms
-  17.606 --> led_period 1000
-  17.657 <-- led_period 1000
-  17.657 <-- dbg stdio_text_protocol_handle:30 got led_period 1000967296
-  17.657 <-- new period: 1000 ms
-  18.612 --> button
-  18.662 <-- button
-  18.662 <-- dbg stdio_text_protocol_handle:30 got buttonriod
-  18.662 <-- button: released
-  18.662 <-- presses: 0
-  19.617 --> pi
+   1.559 <-- info
+   1.559 <-- name: 231-firmware-template
+   1.559 <-- version: 1.1.0
+   1.559 <-- project: 231-firmware-template
+   1.559 <-- repo: https://github.com/c4llery/es-student
+   1.559 <-- board: pico
+   1.559 <-- serial: 5303284720AA481C
+   1.559 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.559 <-- pico-sdk: 2.3.0
+   2.514 --> uptime
+   2.564 <-- uptime
+   2.564 <-- uptime: 6156 ms
+   3.520 -->    uptime    
+   3.570 <-- uptime
+   3.570 <-- error: unknown command '', try help
+   4.526 --> upx<BS>time
+   4.576 <-- upx<BS> <BS>time
+   4.576 <-- uptime: 8168 ms
+   5.534 --> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   5.584 <-- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxerror: command longer than 63 characters or 4 arguments
+   5.584 <-- xxxxxx
+   5.584 <-- error: unknown command 'xxxxxx', try help
+   6.540 --> led_period 1 2 3 4 5
+   6.590 <-- led_period 1 2 3 4 5
+   6.590 <-- error: command longer than 63 characters or 4 arguments
+   7.545 --> blink
+   7.596 <-- blink
+   7.596 <-- error: unknown command 'blink', try help
+   8.551 --> led_enable
+   8.602 <-- led_enable
+   8.602 <-- led: on, period: 1000 ms
+   9.557 --> led_disable
+   9.607 <-- led_disable
+   9.607 <-- led: off, period: 1000 ms
+  10.563 --> led_period 2000
+  10.613 <-- led_period 2000
+  10.613 <-- new period: 2000 ms
+  11.569 --> led_blink
+  11.619 <-- led_blink
+  11.619 <-- led: blink, period: 2000 ms
+  12.575 --> led_period
+  12.625 <-- led_period
+  12.625 <-- usage led_period <period_ms>
+  13.581 --> led_period 5x
+  13.631 <-- led_period 5x
+  13.631 <-- usage led_period <period_ms>
+  14.587 --> led_period -1
+  14.637 <-- led_period -1
+  14.637 <-- usage led_period <period_ms>
+  15.592 --> led_period 4294967296
+  15.643 <-- led_period 4294967296
+  15.643 <-- usage led_period <period_ms>
+  16.598 --> led_period 0
+  16.648 <-- led_period 0
+  16.648 <-- new period: 0 ms
+  17.604 --> led_period 1000
+  17.655 <-- led_period 1000
+  17.655 <-- new period: 1000 ms
+  18.610 --> button
+  18.661 <-- button
+  18.661 <-- button: released
+  18.661 <-- presses: 0
+  19.616 --> pi
   19.667 <-- pi
-  19.667 <-- dbg stdio_text_protocol_handle:30 got pitton
   19.667 <-- pi: not running
   20.622 --> pi_start 0
-  20.672 <-- pi_start 0
-  20.672 <-- dbg stdio_text_protocol_handle:30 got pi_start 0
+  20.673 <-- pi_start 0
   21.628 --> pi_start 5x
   21.678 <-- pi_start 5x
-  21.678 <-- dbg stdio_text_protocol_handle:30 got pi_start 5x1000
-  21.678 <-- error: usage pi_start [<terms>]
-  21.678 <-- 1
+  21.679 <-- error: usage pi_start [<terms>]
+  21.679 <-- 1
   22.634 --> pi_start 10 20
   22.684 <-- pi_start 10 20
-  22.684 <-- dbg stdio_text_protocol_handle:30 got pi_start 10 200
   22.684 <-- error: usage pi_start [<terms>]
   22.684 <-- 2
   23.639 --> profiling_reset
   23.690 <-- profiling_reset
-  23.690 <-- dbg stdio_text_protocol_handle:30 got profiling_reset
-  24.646 --> pi_start
-  24.696 <-- pi_start
-  24.696 <-- dbg stdio_text_protocol_handle:30 got pi_startg_reset
-  25.149 --> pi
-  25.199 <-- pi
-  25.199 <-- dbg stdio_text_protocol_handle:30 got pi_start
-  25.199 <-- pi: running
-  25.652 --> pi_start 1000
-  25.702 <-- pi_start 1000
-  25.702 <-- dbg stdio_text_protocol_handle:30 got pi_start 1000et
-  25.702 <-- error: pi is busy
-  26.155 --> uptime
-  26.206 <-- uptime
-  26.206 <-- dbg stdio_text_protocol_handle:30 got uptimert
-  26.206 <-- uptime: 30699 ms
-  26.659 --> p
-  32.691 --> i
-  32.741 <-- pi
-  32.741 <-- dbg stdio_text_protocol_handle:30 got pitime
-  32.742 <-- pi: 3.14159165 in 4697900 ms
-  33.697 --> profiling
-  33.747 <-- profiling
-  33.747 <-- dbg stdio_text_protocol_handle:30 got profiling1000
-  33.747 <-- profiling is disabled in this build
-  34.703 --> pi_start 100000
-  34.753 <-- pi_start 100000
-  34.753 <-- dbg stdio_text_protocol_handle:30 got pi_start 100000
-  35.709 --> pi
-  35.759 <-- pi
-  35.759 <-- dbg stdio_text_protocol_handle:30 got pi_start
-  35.759 <-- pi: 3.14158265 in 5166679 ms
-  36.715 --> profiling_reset
-  36.765 <-- profiling_reset
-  36.765 <-- dbg stdio_text_protocol_handle:30 got profiling_reset
-  37.720 --> profiling
-  37.771 <-- profiling
-  37.771 <-- dbg stdio_text_protocol_handle:30 got profiling_reset
-  37.771 <-- profiling is disabled in this build
-итог: отправлено кадров 36, принято строк 113
+  24.647 --> pi_start
+  24.697 <-- pi_start
+  25.151 --> pi
+  25.201 <-- pi
+  25.201 <-- pi: running
+  25.655 --> pi_start 1000
+  25.705 <-- pi_start 1000
+  25.706 <-- error: pi is busy
+  26.159 --> uptime
+  26.209 <-- uptime
+  26.209 <-- uptime: 29805 ms
+  26.662 --> p
+  32.695 --> i
+  32.745 <-- pi
+  32.745 <-- pi: 3.14159165 in 4697844 ms
+  33.700 --> profiling
+  33.751 <-- profiling
+  33.751 <-- profiling is disabled in this build
+  34.706 --> pi_start 100000
+  34.757 <-- pi_start 100000
+  35.712 --> pi
+  35.763 <-- pi
+  35.763 <-- pi: 3.14158265 in 5166610 ms
+  36.718 --> profiling_reset
+  36.768 <-- profiling_reset
+  37.724 --> profiling
+  37.775 <-- profiling
+  37.775 <-- profiling is disabled in this build
+итог: отправлено кадров 36, принято строк 85

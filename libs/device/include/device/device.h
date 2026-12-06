@@ -9,7 +9,6 @@ void device_info(void);
 
 typedef struct
 {
-    char* device_project;
     char* device_board;
     char name[13];
     char board_id[17];
