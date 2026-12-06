@@ -73,6 +73,7 @@ static void cmd_led_period(const command_t *command)
     }
     else if (period <= 0)
     {
+        printf("usage led_period <period_ms>\n");
         printf("error: period_ms must be greater than 0\n");
         return;
     }
