@@ -9,7 +9,7 @@ static double pi_sign;
 static double pi_result;
 static uint64_t compute_time_us;
 static pi_task_state_t pi_task_state;
-
+static uint64_t compute_start_us;
 bool pi_task_start(uint32_t n)
 {
     if (pi_task_state != PI_RUNNING)
@@ -20,7 +20,7 @@ bool pi_task_start(uint32_t n)
         pi_sum = 0.0;
         pi_sign = 1.0;
         pi_task_set_state(PI_RUNNING);
-        compute_time_us = systime_us() - start;
+        compute_start_us = systime_us();
         return true;
     }
     return false;
@@ -29,7 +29,6 @@ bool pi_task_start(uint32_t n)
 static void count_portion(void)
 {
     // Очередная порция членов ряда, но не дальше последнего
-    uint64_t iter_start = systime_us();
     int end = pi_k + PI_TERMS_PER_CALL;
     if (end > pi_n)
     {
@@ -45,9 +44,10 @@ static void count_portion(void)
     if (pi_k == pi_n)
     {
         pi_result = 4.0 * pi_sum;
+        uint64_t compute_finish_us = systime_us();
+        compute_time_us = compute_finish_us - compute_start_us;
         pi_task_set_state(PI_READY);
-    }
-    compute_time_us += (systime_us() - iter_start); 
+    } 
 }
 
 // Готов ли результат: если да, записать его по указателю
