@@ -134,6 +134,7 @@ static void cmd_pi_start(const command_t *command)
         return;
     }
     pi_task_start(pi_terms);
+    printf("pi: started, %u terms\n", pi_terms);
 }
 
 static void cmd_pi(const command_t *command)
@@ -143,7 +144,7 @@ static void cmd_pi(const command_t *command)
     bool pi_is_available = pi_task_get_result(&result, &exec_time_us);
     if (pi_is_available)
     {
-        printf("pi: %.8f in %llu ms\n", result, exec_time_us);
+        printf("pi: %.9f in %llu ms\n", result, exec_time_us);
     }
     else
     {
@@ -153,7 +154,7 @@ static void cmd_pi(const command_t *command)
         }
         else if (pi_task_get_state() == PI_NOT_LAUNCHED)
         {
-            printf("pi: not running\n");
+            printf("pi: not started\n");
         }
     }
 }
@@ -168,7 +169,7 @@ static void cmd_profiling(const command_t *command)
         printf("%-10s", res.name);
         printf("%-10s %-5u ", "count", res.num_of_measurements);
         printf("%-2s %.2f %-5s ", "mean", res.profiling_avg_us, "us");
-        printf("%-2s %u %-5s\n", "max", res.profiling_max_us, "us");
+        printf("%-2s %u %-5s \n", "max", res.profiling_max_us, "us");
     }
     #else
     printf("%s\n", "profiling is disabled in this build");
