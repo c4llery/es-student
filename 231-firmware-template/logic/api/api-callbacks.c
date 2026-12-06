@@ -71,13 +71,29 @@ static void cmd_led_period(const command_t *command)
         printf("usage led_period <period_ms>\n");
         return;
     }
-    else if (command->argv[0] <= 0)
+    else if (period <= 0)
     {
         printf("error: period_ms must be greater than 0\n");
         return;
     }
     led_task_set_period_ms(period);
-    printf("new period: %u ms\n", period);
+    int current_state = led_task_get_state();
+    switch (current_state)
+    {
+    case LED_STATE_OFF:
+        printf("led: off, ");
+        break;
+    case LED_STATE_ON:
+        printf("led: on, ");
+        break;
+    case LED_STATE_BLINK:
+        printf("led: blink, ");
+        break;    
+    default:
+        break;
+    }
+
+    printf("period %u ms\n", period);
 }
 
 static void cmd_button(const command_t *command)
@@ -91,7 +107,7 @@ static void cmd_button(const command_t *command)
     {
         printf("released\n");
     }
-    printf("presses: %u\n", button_task_get_press_count());
+    printf("presses %u\n", button_task_get_press_count());
 }
 
 static void cmd_pi_start(const command_t *command)
