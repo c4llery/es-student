@@ -144,7 +144,7 @@ static void cmd_pi(const command_t *command)
     bool pi_is_available = pi_task_get_result(&result, &exec_time_us);
     if (pi_is_available)
     {
-        printf("pi: %.9f in %llu ms\n", result, exec_time_us);
+        printf("pi: %.9f in %llu ms\n", result, exec_time_us / 1000);
     }
     else
     {

@@ -29,6 +29,7 @@ bool pi_task_start(uint32_t n)
 static void count_portion(void)
 {
     // Очередная порция членов ряда, но не дальше последнего
+    uint64_t iter_start = systime_us();
     int end = pi_k + PI_TERMS_PER_CALL;
     if (end > pi_n)
     {
@@ -44,10 +45,9 @@ static void count_portion(void)
     if (pi_k == pi_n)
     {
         pi_result = 4.0 * pi_sum;
-        uint64_t compute_finish_us = systime_us();
-        compute_time_us = compute_finish_us - compute_start_us;
         pi_task_set_state(PI_READY);
-    } 
+    }
+    compute_time_us += (systime_us() - iter_start); 
 }
 
 // Готов ли результат: если да, записать его по указателю
