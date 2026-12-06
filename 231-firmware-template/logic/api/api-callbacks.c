@@ -47,19 +47,19 @@ static void cmd_uptime(const command_t *cmd)
 
 static void cmd_led_enable(const command_t *cmd)
 {
-    printf("led: on, period: %u ms\n", led_task_get_period_ms());
+    printf("led: on, period %u ms\n", led_task_get_period_ms());
     led_task_set_state(LED_STATE_ON);
 }
 
 static void cmd_led_disable(const command_t *cmd)
 {
-    printf("led: off, period: %u ms\n", led_task_get_period_ms());
+    printf("led: off, period %u ms\n", led_task_get_period_ms());
     led_task_set_state(LED_STATE_OFF);
 }
 
 static void cmd_led_blink(const command_t *cmd)
 {
-    printf("led: blink, period: %u ms\n", led_task_get_period_ms());
+    printf("led: blink, period %u ms\n", led_task_get_period_ms());
     led_task_set_state(LED_STATE_BLINK);
 }
 
